@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apple Pencil 点按对照</title>
+<script type="module" crossorigin src="./assets/taps-Ca82QFER.js"></script>
+<link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+<link rel="stylesheet" crossorigin href="./assets/taps-B5U85T97.css">
+
+<body>
+<main>
+<header><h1>点按对照</h1><span>原生 Canvas · v16</span><button id="save" disabled>导出全部 JSON</button></header>
+<p>按编号快速点两排，每格一次。漏了也继续，不补点。请按实际次数填写，目标是 20 次。</p>
+<section>
+<select id="mode" aria-label="输入模式">
+<option value="base">A　双通道 · 只观察</option>
+<option value="capture">B　双通道 · 显式捕获</option>
+<option value="block">C　显式捕获 + 阻止默认行为</option>
+<option value="pointer">D　仅 Pointer Events</option>
+<option value="touch">E　仅 Touch Events</option>
+</select>
+<button id="run">开始本轮</button>
+<label>实点 <input type="number" min="1" max="9999" step="1" inputmode="numeric" id="actual" placeholder="次数"></label>
+<button id="finish" disabled>保存本轮</button>
+</section>
+<canvas aria-label="点按区"></canvas>
+<output id="counts"></output>
+<p>绿点为 Pointer 笔按下，橙圈为 Touch 触控笔接触。两路可能记录同一次点按，不能相加。灰色为其他输入。</p>
+<div id="history" aria-live="polite"></div>
+<footer>只保存在本页内存，离开前请导出。文件含点按区事件、设备信息和实点次数。</footer>
+</main>
+</body></html>
